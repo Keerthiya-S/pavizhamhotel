@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pavizham Palace - Rooms</title>
+  <link rel="icon" type="image/png" href="images/pavizham-palace-logo.png">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/rooms.css">
+  <!-- AOS CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <!-- ✅ Logo instead of text -->
+      <a class="navbar-brand" href="#">
+        <img src="images/colored-logo.png" alt="pavizham-palace-logo" class="d-inline-block align-text-top logo-img">
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Nav links -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 data-aos="fade-up">Rooms</h1>
+      <h2 data-aos="fade-up">Experience luxury & comfort in the heart of Kerala</h2>
+    </div>
+    <div class="booking-form" data-aos="fade-up" data-aos-delay="600">
+      <div class="form-box" data-aos="fade-up">
+        <label>Check In</label>
+        <input type="date">
+      </div>
+      <div class="form-box" data-aos="fade-up">
+        <label>Check Out</label>
+        <input type="date">
+      </div>
+      <div class="form-box" data-aos="fade-up">
+        <label>Guests</label>
+        <select>
+          <option>1 Guest</option>
+          <option>2 Guests</option>
+          <option>3 Guests</option>
+          <option>4+ Guests</option>
+        </select>
+      </div>
+      <button class="btn-availability" data-aos="fade-up">Check Availability</button>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row">
+
+        <!-- Filter Sidebar (on top for mobile, left for desktop) -->
+        <div class="col-12 col-lg-3 order-lg-1 mb-4 mb-lg-0" data-aos="zoom-in-up">
+          <div id="filterSidebar" class="collapse d-lg-block">
+
+            <!-- Close Button (Mobile Only) -->
+            <div class="d-lg-none text-end mb-2">
+              <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="collapse"
+                data-bs-target="#filterSidebar">
+                ✖ Close
+              </button>
+            </div>
+
+            <h5 class="mb-3 fw-bold" style="color:#926268;">Advanced Search</h5>
+
+            <div class="mb-3">
+              <label class="form-label">Check In Date</label>
+              <input type="date" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Check Out Date</label>
+              <input type="date" class="form-control">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Room Type</label>
+              <select class="form-select" id="roomTypeFilter">
+                <option value="">All</option>
+                <option value="Single">Single Room</option>
+                <option value="Double">Double Suite</option>
+                <option value="Family">Family Room</option>
+                <option value="Deluxe">Deluxe Room</option>
+                <option value="Executive">Executive Room</option>
+                <option value="Luxury">Luxury Suite</option>
+                <option value="Honeymoon">Honeymoon Suite</option>
+                <option value="Garden">Garden View Room</option>
+                <option value="Presidential">Presidential Suite</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Price Range</label>
+              <input type="range" class="form-range" min="2000" max="30000" step="500" id="priceFilter" value="30000">
+              <small>Up to: ₹<span id="priceValue">30000</span></small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Star Rating</label>
+              <div id="starFilter">
+                <div><input type="radio" name="stars" value="5"> ⭐⭐⭐⭐⭐</div>
+                <div><input type="radio" name="stars" value="4"> ⭐⭐⭐⭐</div>
+                <div><input type="radio" name="stars" value="3"> ⭐⭐⭐</div>
+                <div><input type="radio" name="stars" value="" checked> Any</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Rooms Grid -->
+        <div class="col-lg-9 order-lg-2">
+
+          <!-- Filter Button (Mobile Only) -->
+          <div class="d-lg-none mb-3 text-center">
+            <button class="btn btn-outline-secondary w-100" type="button" data-bs-toggle="collapse"
+              data-bs-target="#filterSidebar" aria-expanded="false" aria-controls="filterSidebar">
+              🔍 Filter Options
+            </button>
+          </div>
+
+          <h2 class="mb-4 text-center fw-bold" style="color:#926268;">Our Rooms</h2>
+          <div class="row" id="rooms-list">
+
+            <!-- Example Room Card (repeat for all your rooms) -->
+            <div class="col-md-6" data-aos="zoom-in-up">
+              <div class="room-card h-100" data-price="5000" data-persons="1" data-stars="3" data-type="Single">
+                <img src="images/SingleRoom.jpg" class="img-fluid rounded-top" alt="Single Room">
+                <div class="p-3 text-center">
+                  <h5 class="card-title" style="color:#926268;">Single Room</h5>
+                  <p class="text-muted mb-1">₹5,000 / night</p>
+                  <small class="d-block">Max: 1 Person</small>
+                  <small class="d-block">Size: 20 m²</small>
+                  <small class="d-block">View: Garden</small>
+                  <small><a href="#booking" class="btn-custom">Book Now</a></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Double Suite -->
+            <div class="col-md-6" data-aos="zoom-in-up">
+              <div class="room-card h-100" data-price="7000" data-persons="2" data-stars="4" data-type="Double">
+                <img src="images/double.jpg" class="img-fluid rounded-top" alt="Double Suite">
+                <div class="p-3 text-center">
+                  <h5 class="card-title" style="color:#926268;">Double Suite</h5>
+                  <p class="text-muted mb-1">₹7,000 / night</p>
+                  <small class="d-block">Max: 2 Persons</small>
+                  <small class="d-block">Size: 30 m²</small>
+                  <small class="d-block">View: City</small>
+                  <small><a href="#booking" class="btn-custom">Book Now</a></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Family Room -->
+            <div class="col-md-6" data-aos="zoom-in-up">
+              <div class="room-card h-100" data-price="12000" data-persons="4" data-stars="5" data-type="Family">
+                <img src="images/FamilyRoom.jpg" class="img-fluid rounded-top" alt="Family Room">
+                <div class="p-3 text-center">
+                  <h5 class="card-title" style="color:#926268;">Family Room</h5>
+                  <p class="text-muted mb-1">₹12,000 / night</p>
+                  <small class="d-block">Max: 4 Persons</small>
+                  <small class="d-block">Size: 45 m²</small>
+                  <small class="d-block">View: Sea</small>
+                  <small><a href="#booking" class="btn-custom">Book Now</a></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deluxe Room -->
+            <div class="col-md-6" data-aos="zoom-in-up">
+              <div class="room-card h-100" data-price="7500" data-persons="2" data-stars="4" data-type="Deluxe">
+                <img src="images/deluxe.jpg" class="img-fluid rounded-top" alt="Deluxe Room">
+                <div class="p-3 text-center">
+                  <h5 class="card-title" style="color:#926268;">Deluxe Room</h5>
+                  <p class="text-muted mb-1">₹7,500 / night</p>
+                  <small class="d-block">Max: 2 Persons</small>
+                  <small class="d-block">Size: 35 m²</small>
+                  <small class="d-block">View: Mountain</small>
+                  <small><a href="#booking" class="btn-custom">Book Now</a></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Executive Room -->
+            <div class="col-md-6" data-aos="zoom-in-up">
+              <div class="room-card h-100" data-price="9500" data-persons="3" data-stars="4" data-type="Executive">
+                <img src="images/ExecutiveRoom.jpg" class="img-fluid rounded-top" alt="Executive Room">
+                <div class="p-3 text-center">
+                  <h5 class="card-title" style="color:#926268;">Executive Room</h5>
+                  <p class="text-muted mb-1">₹9,500 / night</p>
+                  <small class="d-block">Max: 3 Persons</small>
+                  <small class="d-block">Size: 40 m²</small>
+                  <small class="d-block">View: Pool</small>
+                  <small><a href="#booking" class="btn-custom">Book Now</a></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Luxury Suite -->
+            <div class="col-md-6" data-aos="zoom-in-up">
+              <div class="room-card h-100" data-price="15000" data-persons="4" data-stars="5" data-type="Luxury">
+                <img src="images/LuxurySuite.jpg" class="img-fluid rounded-top" alt="Luxury Suite">
+                <div class="p-3 text-center">
+                  <h5 class="card-title" style="color:#926268;">Luxury Suite</h5>
+                  <p class="text-muted mb-1">₹15,000 / night</p>
+                  <small class="d-block">Max: 4 Persons</small>
+                  <small class="d-block">Size: 60 m²</small>
+                  <small class="d-block">View: Sea</small>
+                  <small><a href="#booking" class="btn-custom">Book Now</a></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Honeymoon Suite -->
+            <div class="col-md-6" data-aos="zoom-in-up">
+              <div class="room-card h-100" data-price="18000" data-persons="2" data-stars="5" data-type="Honeymoon">
+                <img src="images/HoneymoonSuite.jpg" class="img-fluid rounded-top" alt="Honeymoon Suite">
+                <div class="p-3 text-center">
+                  <h5 class="card-title" style="color:#926268;">Honeymoon Suite</h5>
+                  <p class="text-muted mb-1">₹18,000 / night</p>
+                  <small class="d-block">Max: 2 Persons</small>
+                  <small class="d-block">Size: 55 m²</small>
+                  <small class="d-block">View: Lake</small>
+                  <small><a href="#booking" class="btn-custom">Book Now</a></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Garden View Room -->
+            <div class="col-md-6" data-aos="zoom-in-up">
+              <div class="room-card h-100" data-price="8000" data-persons="2" data-stars="3" data-type="Garden">
+                <img src="images/GardenViewRoom.jpg" class="img-fluid rounded-top" alt="Garden View Room">
+                <div class="p-3 text-center">
+                  <h5 class="card-title" style="color:#926268;">Garden View Room</h5>
+                  <p class="text-muted mb-1">₹8,000 / night</p>
+                  <small class="d-block">Max: 2 Persons</small>
+                  <small class="d-block">Size: 30 m²</small>
+                  <small class="d-block">View: Garden</small>
+                  <small><a href="#booking" class="btn-custom">Book Now</a></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Presidential Suite -->
+            <div class="col-md-6 mx-auto" data-aos="zoom-in-up">
+              <div class="room-card h-100" data-price="25000" data-persons="5" data-stars="5" data-type="Presidential">
+                <img src="images/PresidentialSuite.jpg" class="img-fluid rounded-top" alt="Presidential Suite">
+                <div class="p-3 text-center">
+                  <h5 class="card-title" style="color:#926268;">Presidential Suite</h5>
+                  <p class="text-muted mb-1">₹25,000 / night</p>
+                  <small class="d-block">Max: 5 Persons</small>
+                  <small class="d-block">Size: 80 m²</small>
+                  <small class="d-block">View: Sea</small>
+                  <small><a href="#booking" class="btn-custom">Book Now</a></small>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section id="bannerCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
+    <div class="carousel-inner">
+
+      <!-- Slide 1: Pool -->
+      <div class="carousel-item active">
+        <div class="banner-overlay">
+          <img src="images/pool.jpg" class="d-block w-100 banner-img" alt="Swimming Pool">
+        </div>
+        <div class="carousel-caption">
+          <h2 class="fw-bold">Relax by the Pool</h2>
+          <p>Unwind in our luxurious swimming pool with scenic views.</p>
+        </div>
+      </div>
+
+      <!-- Slide 2: Gym -->
+      <div class="carousel-item">
+        <div class="banner-overlay">
+          <img src="images/gym.jpg" class="d-block w-100 banner-img" alt="Hotel Gym">
+        </div>
+        <div class="carousel-caption">
+          <h2 class="fw-bold">Stay Fit & Strong</h2>
+          <p>Enjoy our modern gym equipped for all your fitness needs.</p>
+        </div>
+      </div>
+
+      <!-- Slide 3: Restaurant -->
+      <div class="carousel-item">
+        <div class="banner-overlay">
+          <img src="images/food.jpg" class="d-block w-100 banner-img" alt="Restaurant Food">
+        </div>
+        <div class="carousel-caption">
+          <h2 class="fw-bold">Taste the Flavors</h2>
+          <p>Delight in authentic dishes crafted by top chefs.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Great Offers Section -->
+  <section class="ftco-section bg-light">
+    <div class="container">
+      <!-- Section Title -->
+      <div class="row justify-content-center">
+        <div class="col-md-7 text-center heading-section">
+          <h2 class="mb-4" data-aos="fade-up">Great Offers</h2>
+          <p data-aos="fade-up">
+            Far far away, behind the word mountains, far from the countries
+            Vokalia and Consonantia, there live the blind texts. Separated they
+            live in Bookmarksgrove right at the coast of the Semantics, a large
+            language ocean.
+          </p>
+        </div>
+      </div>
+
+      <!-- Room 1 -->
+      <div class="row d-flex mb-5">
+        <div class="col-md-6 d-flex">
+          <div class="room-img" style="background-image: url('images/FamilyRoom.jpg');" data-aos="fade-right"></div>
+        </div>
+        <div class="col-md-6 d-flex align-items-center">
+          <div class="room-text p-4">
+            <h2 data-aos="fade-left">
+              <span class="price">$199</span> <small>/ per night</small>
+            </h2>
+            <h3 class="room-title" data-aos="fade-left">Family Room</h3>
+            <p data-aos="fade-left">
+              Far far away, behind the word mountains, far from the countries
+              Vokalia and Consonantia, there live the blind texts. Separated they
+              live in Bookmarksgrove right at the coast of the Semantics.
+            </p>
+            <p><a href="#booking" class="btn-custom" data-aos="fade-left">Book Now</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 2 -->
+      <div class="row d-flex mb-5">
+        <div class="col-md-6 order-md-2 d-flex">
+          <div class="room-img" style="background-image: url('images/PresidentialSuite.jpg');" data-aos="fade-left">
+          </div>
+        </div>
+        <div class="col-md-6 d-flex align-items-center">
+          <div class="room-text p-4">
+            <h2 data-aos="fade-right">
+              <span class="price">$299</span> <small>/ per night</small>
+            </h2>
+            <h3 class="room-title" data-aos="fade-right">Presidential Room</h3>
+            <p data-aos="fade-right">
+              Far far away, behind the word mountains, far from the countries
+              Vokalia and Consonantia, there live the blind texts. Separated they
+              live in Bookmarksgrove right at the coast of the Semantics.
+            </p>
+            <p><a href="#booking" class="btn-custom" data-aos="fade-right">Book Now</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== Booking Form Section ================== -->
+  <section class="py-5" id="booking" style="background: linear-gradient(to right, rgba(255,255,255,0.7), rgba(255,255,255,0.4));">
+    <div class="container">
+      <div class="row">
+
+        <!-- Left Side: Quote / Details -->
+        <div class="col-lg-6 p-4" style="color: rgba(0,0,0,0.85);">
+          <!-- Top Quote -->
+          <p class="fst-italic mb-3" style="font-size:1rem; color:#926268;" data-aos="fade-right">
+            Pavizham Palace
+          </p>
+
+          <h2 class="fw-bold" style="font-size:2.2rem; letter-spacing:1px; color:#926268;" data-aos="fade-right">
+            “Your comfort, our priority.”
+          </h2>
+
+          <p class="mt-3" style="font-size:1.1rem; line-height:1.7; color:#926268;" data-aos="fade-right">
+            Experience the charm of <strong>Pavizham Palace</strong>, where comfort meets elegance.
+            Relax, unwind, and enjoy your stay with us.
+            Book your room today and create unforgettable memories with every visit.
+          </p>
+          <div class="mt-3">
+            <img src="images/LuxurySuite.jpg" alt="Pavizham Palace" data-aos="fade-right" class="img-fluid rounded-4 shadow-sm hover-img">
+          </div>
+
+          <!-- Read More / Read Less Toggle -->
+          <p id="extraContent" class="mt-3" style="display:none; font-size:1rem; color:#926268; line-height:1.6;">
+            At Pavizham Palace, we go beyond just providing rooms —
+            we create an atmosphere of relaxation, elegance, and warmth.
+            Whether you are here for leisure or business, our hospitality ensures
+            that every moment becomes a cherished memory.
+          </p>
+
+          <a href="javascript:void(0);" id="toggleBtn" class="fw-semibold" data-aos="fade-right" style="color:black; text-decoration:none;">
+            Read More . . . .
+          </a>
+        </div>
+
+
+        <!-- Right Side: Booking Form -->
+        <div class="col-lg-6">
+          <form id="bookingForm" class="p-4 shadow-lg rounded-4" data-aos="fade-left">
+            <h3 class="fw-bold mb-3 text-center" style="color:#926268;" data-aos="fade-left">Book Your Stay</h3>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label fw-semibold">Name</label>
+                <input type="text" name="name" class="form-control form-control-lg" placeholder="Enter your name"
+                  required>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Check-In Date</label>
+                <input type="date" name="checkin" class="form-control form-control-lg" required>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Check-Out Date</label>
+                <input type="date" name="checkout" class="form-control form-control-lg" required>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Guests</label>
+                <input type="number" name="guests" class="form-control form-control-lg" min="1" max="10" value="1"
+                  required>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Room Type</label>
+                <select name="room" class="form-select form-select-lg" required>
+                  <option value="">Select Room</option>
+                  <option>Single Room</option>
+                  <option>Double Suite</option>
+                  <option>Family Room</option>
+                  <option>Deluxe Room</option>
+                  <option>Executive Room</option>
+                  <option>Luxury Suite</option>
+                  <option>Honeymoon Suite</option>
+                  <option>Garden View Room</option>
+                  <option>Presidential Suite</option>
+                </select>
+              </div>
+
+              <div class="col-12 text-center mt-4">
+                <button type="submit" class="btn px-5 py-2" data-aos="fade-left"
+                  style="background:#926268; border:none; color:#fff; font-weight:600; border-radius:50px; transition:0.3s; opacity:0.9;">
+                  Book Now
+                </button>
+              </div>
+            </div>
+            <div id="responseMessage" class="text-center px-5 py-2 mt-3 fw-bold"></div>
+          </form>
+
+          <!-- Placeholder for message -->
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pp-footer">
+    <div class="pp-footer-wrap container">
+      <div class="row g-0">
+        <!-- Left panel -->
+        <div class="col-lg-5" data-aos="fade-left">
+          <div class="pp-left h-100">
+            <div class="d-flex align-items-center gap-2">
+              <a class="navbar-brand" href="#">
+                <img src="images/pavizham-palace-logo.png" alt="pavizham-palace-logo"
+                  class="d-inline-block align-text-top logo-img" data-aos="fade-left">
+              </a>
+
+            </div>
+
+            <h3 data-aos="fade-left">
+              Trusted by smart people in more than
+              <br>140 countries
+            </h3>
+
+            <a href="#booking" class="pp-cta" data-aos="fade-left">Reserve Now ....</a>
+          </div>
+        </div>
+
+        <!-- Right panel -->
+        <div class="col-lg-7">
+          <div class="pp-right h-100">
+            <div class="row">
+              <div class="col-6 col-md-4 mb-4">
+
+                <nav class="nav flex-column" data-aos="fade-right">
+                  <a class="nav-link" href="rooms.html" data-aos="fade-right">Rooms & Suites</a>
+                  <a class="nav-link" href="#menuTabs" data-aos="fade-right">Dining</a>
+                  <a class="nav-link" href="#facilities" data-aos="fade-right">Facilities</a>
+                  <a class="nav-link" href="about.html" data-aos="fade-right">About us</a>
+                  <a class="nav-link" href="contact.html" data-aos="fade-right">Contact</a>
+
+                </nav>
+              </div>
+              <div class="col-12 col-md-4 mb-4">
+
+                <nav class="nav flex-column">
+                  <a class="nav-link" href="#" data-aos="fade-right">Terms of Service</a>
+                  <a class="nav-link" href="#" data-aos="fade-right">Privacy Policy</a>
+
+                </nav>
+              </div>
+            </div>
+
+            <div class="pp-social mb-2 text-center" data-aos="zoom-in">
+              <a href="#"><i class="bi bi-linkedin" data-aos="zoom-in"></i></a>
+              <a href="#"><i class="bi bi-twitter" data-aos="zoom-in"></i></a>
+              <a href="#"><i class="bi bi-facebook" data-aos="zoom-in"></i></a>
+              <a href="#"><i class="bi bi-instagram" data-aos="zoom-in"></i></a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pp-copy">
+      ©2025 Pavizham Palace. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/rooms.js"></script>
+  <!-- AOS JS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800, // how long the animation takes
+      once: false    // set true if you want it to animate only once
+    });
+  </script>
+</body>
+
+</html>
